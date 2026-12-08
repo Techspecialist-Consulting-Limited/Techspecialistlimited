@@ -900,7 +900,7 @@ export default function HomeClient() {
             </div>
             <div className="team-card-small hidden" data-team-card="true">
               <div className="small-photo">
-                <Image width={300} height={400} src="https://res.cloudinary.com/daqmbfctv/image/upload/c_crop,g_north_west,h_1115,w_1024/ChatGPT_Image_Mar_23_2026_02_41_23_PM_cuwmuf.png" alt="Abbas Taofeeq" />
+                <Image width={300} height={400} src="https://res.cloudinary.com/daqmbfctv/image/upload/v1796719860/Polished_Professional_Portrait_in_Grey_Studio_x5gvzm.png" alt="Abbas Taofeeq" />
               </div>
               <div className="small-body">
                 <div className="sc-role">Business Automation Associate</div>
