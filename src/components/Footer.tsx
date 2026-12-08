@@ -52,8 +52,8 @@ export default function Footer() {
 
         <div className="footer-col">
           <div className="footer-col-title text-sm font-bold uppercase tracking-[0.1em] text-white/80 mb-4">Get in Touch</div>
-          <a href="https://maps.google.com/?q=2+Harare+Street+Wuse+Zone+6+Abuja" target="_blank" rel="noopener" className="footer-contact-item flex items-center gap-2 text-sm text-white/60 hover:text-white mb-3">
-            <span className="footer-contact-icon"><MapPinIcon className="h-4 w-4" aria-hidden="true" /></span><span>2 Harare St, Wuse Zone 6, Abuja, F.C.T.</span>
+          <a href="https://maps.google.com/?q=Casa+Bellisimo+Mall,+Plot+118+Ahmadu+Bello+Way,+Kado,+Jahi+900108,+Federal+Capital+Territory" target="_blank" rel="noopener" className="footer-contact-item flex items-start gap-2 text-sm text-white/60 hover:text-white mb-3">
+            <span className="footer-contact-icon mt-0.5 shrink-0"><MapPinIcon className="h-4 w-4" aria-hidden="true" /></span><span>5th Floor, Casa Bellisimo Mall, Plot 118 Ahmadu Bello Way, Kado, Jahi 900108, Federal Capital Territory</span>
           </a>
           <a href="mailto:info@techspecialistlimited.com" className="footer-contact-item flex items-center gap-2 text-sm text-white/60 hover:text-white mb-3">
             <span className="footer-contact-icon"><EnvelopeIcon className="h-4 w-4" aria-hidden="true" /></span><span>info@techspecialistlimited.com</span>
