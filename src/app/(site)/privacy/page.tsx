@@ -316,7 +316,7 @@ export default function PrivacyPage() {
                   Techspecialist Consulting Limited (TCL) is an information technology consulting and managed services company providing technology advisory, digital transformation, cybersecurity, cloud computing, and enterprise infrastructure, software solutions, IT support services, capacity building, and business technology consulting services to public, private, and development sector organizations across Nigeria.
                 </p>
                 <div className="mt-3 p-4 bg-gray-50 dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/10">
-                  <p><strong>Registered Office:</strong> Goldlink House, No. 2 Harare Street, Off Rabat Street, Zone 6, Wuse, Abuja, Nigeria.</p>
+                  <p><strong>Registered Office:</strong> 5th Floor, Casa Bellisimo Mall, Plot 118 Ahmadu Bello Way, Kado, Jahi 900108, Federal Capital Territory, Nigeria.</p>
                   <p><strong>Website:</strong> <a href="https://techspecialistlimited.com" target="_blank" rel="noopener" className="text-[#4584ed] hover:underline">https://techspecialistlimited.com</a></p>
                   <p><strong>Email:</strong> <a href="mailto:info@techspecialistlimited.com" className="text-[#4584ed] hover:underline">info@techspecialistlimited.com</a></p>
                   <p><strong>Telephone:</strong> <a href="tel:+23492911443" className="text-[#4584ed] hover:underline">+234 9 291 1443</a></p>
@@ -740,7 +740,7 @@ export default function PrivacyPage() {
                 <div className="mt-3 p-4 bg-gray-50 dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/10">
                   <p><strong>Techspecialist Consulting Limited</strong></p>
                   <p><strong>General Email:</strong> <a href="mailto:info@techspecialistlimited.com" className="text-[#4584ed] hover:underline">info@techspecialistlimited.com</a></p>
-                  <p><strong>Address:</strong> Goldlink House, No. 2 Harare Street, Off Rabat Street, Zone 6, Wuse, Abuja, Nigeria.</p>
+                  <p><strong>Address:</strong> 5th Floor, Casa Bellisimo Mall, Plot 118 Ahmadu Bello Way, Kado, Jahi 900108, Federal Capital Territory, Nigeria.</p>
                   <p><strong>Telephone:</strong> <a href="tel:+23492911443" className="text-[#4584ed] hover:underline">+234 9 291 1443</a></p>
                 </div>
                

@@ -131,8 +131,9 @@ export default function TermsPage() {
             </p>
             <div className="mt-3 p-4 bg-gray-50 dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/10">
               <p><strong>TechSpecialist Limited</strong></p>
-              <p>2 Harare Street, Wuse Zone 6</p>
-              <p>Abuja, F.C.T., Nigeria</p>
+              <p>5th Floor, Casa Bellisimo Mall</p>
+              <p>Plot 118 Ahmadu Bello Way, Kado</p>
+              <p>Jahi 900108, Federal Capital Territory, Nigeria</p>
               <p className="mt-2">Email: <a href="mailto:info@techspecialistlimited.com" className="text-[#4584ed] hover:underline">info@techspecialistlimited.com</a></p>
               <p>Phone: <a href="tel:+23409291144" className="text-[#4584ed] hover:underline">+234 0929 11443</a></p>
             </div>
