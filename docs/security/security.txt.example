@@ -1,0 +1,5 @@
+# Serve this file at https://<each-app-domain>/.well-known/security.txt (RFC 9116)
+Contact: mailto:security@<your-company-domain>
+Expires: 2027-12-31T23:59:59Z
+Policy: https://<your-company-domain>/security
+Preferred-Languages: en
