@@ -1,0 +1,70 @@
+# Security-sensitive paths need the security reviewers' approval (R44).
+# Keep these lines; tools/install.sh checks for them.
+
+# Agent instructions and configuration
+/CLAUDE.md                          @Techspecialist-Consulting-Limited/security-reviewers
+/AGENTS.md                          @Techspecialist-Consulting-Limited/security-reviewers
+/.claude/                           @Techspecialist-Consulting-Limited/security-reviewers
+/.codex/                            @Techspecialist-Consulting-Limited/security-reviewers
+/.cursor/                           @Techspecialist-Consulting-Limited/security-reviewers
+/.mcp.json                          @Techspecialist-Consulting-Limited/security-reviewers
+/.vscode/                           @Techspecialist-Consulting-Limited/security-reviewers
+/.idea/                             @Techspecialist-Consulting-Limited/security-reviewers
+/.github/copilot-instructions.md    @Techspecialist-Consulting-Limited/security-reviewers
+/.github/instructions/              @Techspecialist-Consulting-Limited/security-reviewers
+/.github/prompts/                   @Techspecialist-Consulting-Limited/security-reviewers
+/.github/agents/                    @Techspecialist-Consulting-Limited/security-reviewers
+
+# Security standards and this project's security records
+/.security/                         @Techspecialist-Consulting-Limited/security-reviewers
+/docs/security/                     @Techspecialist-Consulting-Limited/security-reviewers
+
+# CI and repository rules
+/.github/workflows/                 @Techspecialist-Consulting-Limited/security-reviewers
+/.github/actions/                   @Techspecialist-Consulting-Limited/security-reviewers
+/.github/CODEOWNERS                 @Techspecialist-Consulting-Limited/security-reviewers
+/.github/dependabot.yml             @Techspecialist-Consulting-Limited/security-reviewers
+renovate.json                       @Techspecialist-Consulting-Limited/security-reviewers
+.pre-commit-config.yaml             @Techspecialist-Consulting-Limited/security-reviewers
+Makefile                            @Techspecialist-Consulting-Limited/security-reviewers
+
+# Dependency manifests and lockfiles
+package.json                        @Techspecialist-Consulting-Limited/security-reviewers
+package-lock.json                   @Techspecialist-Consulting-Limited/security-reviewers
+npm-shrinkwrap.json                 @Techspecialist-Consulting-Limited/security-reviewers
+pnpm-lock.yaml                      @Techspecialist-Consulting-Limited/security-reviewers
+yarn.lock                           @Techspecialist-Consulting-Limited/security-reviewers
+bun.lockb                           @Techspecialist-Consulting-Limited/security-reviewers
+bun.lock                            @Techspecialist-Consulting-Limited/security-reviewers
+.npmrc                              @Techspecialist-Consulting-Limited/security-reviewers
+.yarnrc.yml                         @Techspecialist-Consulting-Limited/security-reviewers
+requirements*.txt                   @Techspecialist-Consulting-Limited/security-reviewers
+pyproject.toml                      @Techspecialist-Consulting-Limited/security-reviewers
+poetry.lock                         @Techspecialist-Consulting-Limited/security-reviewers
+uv.lock                             @Techspecialist-Consulting-Limited/security-reviewers
+Pipfile.lock                        @Techspecialist-Consulting-Limited/security-reviewers
+go.mod                              @Techspecialist-Consulting-Limited/security-reviewers
+go.sum                              @Techspecialist-Consulting-Limited/security-reviewers
+Gemfile.lock                        @Techspecialist-Consulting-Limited/security-reviewers
+composer.lock                       @Techspecialist-Consulting-Limited/security-reviewers
+*.csproj                            @Techspecialist-Consulting-Limited/security-reviewers
+*.sln                               @Techspecialist-Consulting-Limited/security-reviewers
+packages.lock.json                  @Techspecialist-Consulting-Limited/security-reviewers
+Directory.Packages.props            @Techspecialist-Consulting-Limited/security-reviewers
+pom.xml                             @Techspecialist-Consulting-Limited/security-reviewers
+build.gradle*                       @Techspecialist-Consulting-Limited/security-reviewers
+gradle.lockfile                     @Techspecialist-Consulting-Limited/security-reviewers
+pubspec.lock                        @Techspecialist-Consulting-Limited/security-reviewers
+Podfile.lock                        @Techspecialist-Consulting-Limited/security-reviewers
+
+# Infrastructure and containers
+/infra/                             @Techspecialist-Consulting-Limited/security-reviewers
+*.tf                                @Techspecialist-Consulting-Limited/security-reviewers
+*.bicep                             @Techspecialist-Consulting-Limited/security-reviewers
+Dockerfile*                         @Techspecialist-Consulting-Limited/security-reviewers
+docker-compose*.yml                 @Techspecialist-Consulting-Limited/security-reviewers
+compose*.yaml                       @Techspecialist-Consulting-Limited/security-reviewers
+
+# Authentication and authorization code
+**/auth/                            @Techspecialist-Consulting-Limited/security-reviewers
+**/security/                        @Techspecialist-Consulting-Limited/security-reviewers

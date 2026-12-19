@@ -1,0 +1,23 @@
+# Security checks on every pull request and push to main.
+# The checks live in the central security-standards repo and are called at a release commit SHA.
+# The sync PR updates the SHA and .security/ together; CI fails if they do not match.
+
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    # The sync PR keeps the SHA current.
+    uses: Techspecialist-Consulting-Limited/security-standards/.github/workflows/project-checks.yml@38214af698511e8728e5fe91e7acb4f034508e9a # standards 2.0.1
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      dependency-review: false   # true if the repo has GitHub Advanced Security / Code Security

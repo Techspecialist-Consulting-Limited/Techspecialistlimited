@@ -1,0 +1,237 @@
+# Company Semgrep rules, vendored so CI and audits need no network and cannot change silently (C-03).
+# Run: semgrep scan --metrics=off --config .security/semgrep/ .
+# Each rule cites the SECURITY-RULES ID it checks. Findings are leads: confirm by reading the code.
+rules:
+  # ---------- R14, R58, R60: trusting identity, role or tenant from the client ----------
+  - id: client-supplied-role-or-identity-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Identity, role or tenant read from the request (R14, R58). Take it from the verified
+      session or token instead (for example req.user set by auth middleware).
+    metadata: {rule: "R14, R58", category: authz-object}
+    pattern-either:
+      - pattern: $REQ.body.$F
+      - pattern: $REQ.query.$F
+      - pattern: $REQ.cookies.$F
+    # keep only role / identity / tenant names
+    metavariable-regex:
+      metavariable: $F
+      regex: (?i)^(role|roles|isadmin|is_admin|admin|userid|user_id|tenantid|tenant_id|orgid|org_id|permissions?|claims?)$
+  - id: client-supplied-role-header-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Role, user or tenant read from a request header (R14). Use the verified session.
+    metadata: {rule: "R14", category: authz-object}
+    patterns:
+      - pattern: $REQ.headers[$H]
+      - metavariable-regex:
+          metavariable: $H
+          regex: (?i)["'](x-)?(role|user-?id|tenant-?id|is-?admin|admin|claims?)["']
+  - id: mass-assignment-js
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Request body bound straight to a model or update (R60). Allowlist fields per action;
+      never let the client set role, status, price, owner or tenant.
+    metadata: {rule: "R60", category: mass-assignment}
+    pattern-either:
+      - pattern: Object.assign($M, $REQ.body)
+      - pattern: $MODEL.create($REQ.body)
+      - pattern: $MODEL.update($REQ.body, ...)
+      - pattern: $MODEL.findByIdAndUpdate($ID, $REQ.body, ...)
+      - pattern: $MODEL.updateOne($Q, $REQ.body, ...)
+      - pattern: "{...$REQ.body}"
+  - id: mass-assignment-python
+    languages: [python]
+    severity: WARNING
+    message: Request data unpacked straight into a model (R60). Use a schema with allowlisted fields.
+    metadata: {rule: "R60", category: mass-assignment}
+    pattern-either:
+      - pattern: $MODEL(**request.data)
+      - pattern: $MODEL(**request.json)
+      - pattern: $MODEL(**request.get_json())
+      - pattern: $MODEL.objects.create(**request.data)
+      - pattern: $MODEL.objects.filter(...).update(**request.data)
+
+  # ---------- R20, R28: secrets and password hashes ----------
+  - id: weak-password-hash-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: MD5 or SHA-1 used on a password (R28). Use Argon2id (or bcrypt where Argon2id is unavailable).
+    metadata: {rule: "R28", category: crypto}
+    patterns:
+      - pattern-either:
+          - pattern: crypto.createHash("md5").update($P)
+          - pattern: crypto.createHash("sha1").update($P)
+          - pattern: md5($P)
+          - pattern: sha1($P)
+      - metavariable-regex:
+          metavariable: $P
+          regex: (?i).*(password|passwd|pwd).*
+  - id: weak-password-hash-python
+    languages: [python]
+    severity: ERROR
+    message: MD5 or SHA-1 used on a password (R28). Use Argon2id.
+    metadata: {rule: "R28", category: crypto}
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5($X.encode(...))
+          - pattern: hashlib.sha1($X.encode(...))
+          - pattern: hashlib.md5($X)
+          - pattern: hashlib.sha1($X)
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(password|passwd|pwd).*
+  - id: secret-in-public-env-var
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      A secret-looking value in a variable the browser can read (R27). NEXT_PUBLIC_, VITE_ and
+      REACT_APP_ variables are shipped to every visitor.
+    metadata: {rule: "R27", category: secret}
+    patterns:
+      - pattern: process.env.$V
+      - metavariable-regex:
+          metavariable: $V
+          regex: ^(NEXT_PUBLIC_|VITE_|REACT_APP_).*(SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|TOKEN|API_KEY).*
+
+  # ---------- R7: token verification ----------
+  - id: jwt-decode-without-verify-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: jwt.decode does not verify the signature (R7). Use jwt.verify with issuer, audience and algorithms.
+    metadata: {rule: "R7", category: authn}
+    pattern: jwt.decode(...)
+  - id: jwt-verify-disabled-python
+    languages: [python]
+    severity: ERROR
+    message: JWT signature verification turned off (R7).
+    metadata: {rule: "R7", category: authn}
+    pattern-either:
+      - pattern: 'jwt.decode(..., options={..., "verify_signature": False, ...}, ...)'
+      - pattern: jwt.decode(..., verify=False, ...)
+
+  # ---------- R31, R32, R33, R36: injection and unsafe sinks ----------
+  - id: sql-string-building-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: SQL built from strings (R31). Use parameters or the ORM.
+    metadata: {rule: "R31", category: injection}
+    pattern-either:
+      - pattern: $DB.query(`...${$X}...`, ...)
+      - pattern: $DB.query("..." + $X, ...)
+      - pattern: $DB.query("..." + $X + "...", ...)
+      - pattern: $DB.raw(`...${$X}...`, ...)
+      - pattern: $DB.$queryRawUnsafe(...)
+      - pattern: $DB.$executeRawUnsafe(...)
+  - id: sql-string-building-python
+    languages: [python]
+    severity: ERROR
+    message: SQL built from strings (R31). Pass parameters separately.
+    metadata: {rule: "R31", category: injection}
+    pattern-either:
+      - pattern: $C.execute(f"...", ...)
+      - pattern: $C.execute("..." % $X, ...)
+      - pattern: $C.execute("..." + $X, ...)
+      - pattern: $C.execute("...".format(...), ...)
+  - id: shell-with-input-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Shell command built from a string (R32). Use execFile or spawn with an argument array.
+    metadata: {rule: "R32", category: injection}
+    pattern-either:
+      - pattern: child_process.exec(`...${$X}...`, ...)
+      - pattern: exec(`...${$X}...`, ...)
+      - pattern: child_process.execSync(`...${$X}...`, ...)
+      - pattern: execSync(`...${$X}...`, ...)
+  - id: shell-true-python
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True (R32). Pass an argument list without a shell.
+    metadata: {rule: "R32", category: injection}
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: unsafe-html-sink
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Unsanitized HTML sink (R33, R65). Use framework escaping, or sanitize with DOMPurify first.
+    metadata: {rule: "R33, R65", category: xss}
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $X
+          - pattern: $EL.outerHTML = $X
+          - pattern: "<$T dangerouslySetInnerHTML={{__html: $X}} />"
+          - pattern: document.write($X)
+      - pattern-not: $EL.innerHTML = "..."
+      - pattern-not: "<$T dangerouslySetInnerHTML={{__html: DOMPurify.sanitize(...)}} />"
+  - id: unsafe-deserialization-python
+    languages: [python]
+    severity: ERROR
+    message: Unsafe parser or eval (R36). Use yaml.safe_load and json; never pickle untrusted data.
+    metadata: {rule: "R36", category: injection}
+    pattern-either:
+      - pattern: yaml.load($X)
+      - pattern: yaml.load($X, Loader=yaml.Loader)
+      - pattern: yaml.load($X, Loader=yaml.UnsafeLoader)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: eval(...)
+      - pattern: exec(...)
+  - id: eval-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval or new Function (R36).
+    metadata: {rule: "R36", category: injection}
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+
+  # ---------- R37: configuration ----------
+  - id: cors-wildcard-with-credentials-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: CORS allows any origin with credentials (R37). List known origins.
+    metadata: {rule: "R37", category: config}
+    pattern-either:
+      - pattern: 'cors({..., origin: true, ..., credentials: true, ...})'
+      - pattern: 'cors({..., origin: "*", ..., credentials: true, ...})'
+      - pattern: 'cors({..., credentials: true, ..., origin: true, ...})'
+      - pattern: 'cors({..., credentials: true, ..., origin: "*", ...})'
+  - id: tls-verification-disabled-python
+    languages: [python]
+    severity: ERROR
+    message: TLS certificate verification turned off (R37, R66).
+    metadata: {rule: "R37, R66", category: config}
+    pattern-either:
+      - pattern: requests.$M(..., verify=False, ...)
+      - pattern: httpx.$M(..., verify=False, ...)
+  - id: tls-verification-disabled-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: TLS certificate verification turned off (R37, R66).
+    metadata: {rule: "R37, R66", category: config}
+    pattern-either:
+      - pattern: 'new https.Agent({..., rejectUnauthorized: false, ...})'
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+  - id: debug-true-python
+    languages: [python]
+    severity: WARNING
+    message: Debug mode on (R37). Make sure this is never true in production.
+    metadata: {rule: "R37", category: config}
+    pattern-either:
+      - pattern: DEBUG = True
+      - pattern: $APP.run(..., debug=True, ...)
+
+  # ---------- R20, R61: codes in responses ----------
+  - id: otp-or-code-in-response-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: An OTP, verification code, captcha answer or password hash appears in a response (R20, R61).
+    metadata: {rule: "R20, R61", category: data-exposure}
+    patterns:
+      - pattern-either:
+          - pattern: '$RES.json({..., $K: $V, ...})'
+          - pattern: '$RES.send({..., $K: $V, ...})'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^(otp|otpcode|otp_code|code|verificationcode|verification_code|captcha|captchaanswer|passwordhash|password_hash|hash|resettoken|reset_token)$
